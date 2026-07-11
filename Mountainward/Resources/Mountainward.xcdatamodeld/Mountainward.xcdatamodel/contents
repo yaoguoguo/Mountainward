@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="23507" systemVersion="24A335" minimumToolsVersion="Automatic" sourceLanguage="Swift" usedWithCloudKit="YES" userDefinedModelVersionIdentifier="">
+    <entity name="BetaNote" representedClassName="NSManagedObject" syncable="YES">
+        <attribute name="createdAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="cruxDescription" optional="YES" attributeType="String"/>
+        <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="imageLocalIdentifier" optional="YES" attributeType="String"/>
+        <attribute name="nextExperiment" optional="YES" attributeType="String"/>
+        <attribute name="text" optional="YES" attributeType="String"/>
+        <attribute name="title" optional="YES" attributeType="String"/>
+        <attribute name="updatedAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="videoLocalIdentifier" optional="YES" attributeType="String"/>
+        <relationship name="project" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="ClimbProject" inverseName="betaNotes" inverseEntity="ClimbProject"/>
+    </entity>
+    <entity name="ClimbProject" representedClassName="NSManagedObject" syncable="YES">
+        <attribute name="activityType" optional="YES" attributeType="String"/>
+        <attribute name="bestProgress" optional="YES" attributeType="String"/>
+        <attribute name="completedAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="createdAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="currentBeta" optional="YES" attributeType="String"/>
+        <attribute name="grade" optional="YES" attributeType="String"/>
+        <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="locationName" optional="YES" attributeType="String"/>
+        <attribute name="mainCrux" optional="YES" attributeType="String"/>
+        <attribute name="name" optional="YES" attributeType="String"/>
+        <attribute name="nextExperiment" optional="YES" attributeType="String"/>
+        <attribute name="notes" optional="YES" attributeType="String"/>
+        <attribute name="startedAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="status" optional="YES" attributeType="String"/>
+        <attribute name="totalAttempts" optional="YES" attributeType="Integer 32" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="updatedAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <relationship name="attempts" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="RouteAttempt" inverseName="project" inverseEntity="RouteAttempt"/>
+        <relationship name="betaNotes" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="BetaNote" inverseName="project" inverseEntity="BetaNote"/>
+    </entity>
+    <entity name="GearItem" representedClassName="NSManagedObject" syncable="YES">
+        <attribute name="brand" optional="YES" attributeType="String"/>
+        <attribute name="category" optional="YES" attributeType="String"/>
+        <attribute name="condition" optional="YES" attributeType="String"/>
+        <attribute name="createdAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="lastCheckedAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="name" optional="YES" attributeType="String"/>
+        <attribute name="notes" optional="YES" attributeType="String"/>
+        <attribute name="purchaseDate" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="updatedAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <relationship name="sessions" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="OutdoorSession" inverseName="gearItems" inverseEntity="OutdoorSession"/>
+    </entity>
+    <entity name="OutdoorSession" representedClassName="NSManagedObject" syncable="YES">
+        <attribute name="activityType" optional="YES" attributeType="String"/>
+        <attribute name="createdAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="date" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="durationMinutes" optional="YES" attributeType="Integer 32" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="locationName" optional="YES" attributeType="String"/>
+        <attribute name="nextAction" optional="YES" attributeType="String"/>
+        <attribute name="notes" optional="YES" attributeType="String"/>
+        <attribute name="perceivedEffort" optional="YES" attributeType="Integer 16" defaultValueString="3" usesScalarValueType="YES"/>
+        <attribute name="reflection" optional="YES" attributeType="String"/>
+        <attribute name="title" optional="YES" attributeType="String"/>
+        <attribute name="updatedAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <relationship name="gearItems" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="GearItem" inverseName="sessions" inverseEntity="GearItem"/>
+        <relationship name="routes" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="RouteAttempt" inverseName="session" inverseEntity="RouteAttempt"/>
+        <relationship name="tripPlan" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="TripPlan" inverseName="sessions" inverseEntity="TripPlan"/>
+    </entity>
+    <entity name="PackingItem" representedClassName="NSManagedObject" syncable="YES">
+        <attribute name="assignedTo" optional="YES" attributeType="String"/>
+        <attribute name="category" optional="YES" attributeType="String"/>
+        <attribute name="createdAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="isPacked" optional="YES" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
+        <attribute name="isRequired" optional="YES" attributeType="Boolean" defaultValueString="YES" usesScalarValueType="YES"/>
+        <attribute name="name" optional="YES" attributeType="String"/>
+        <attribute name="notes" optional="YES" attributeType="String"/>
+        <attribute name="updatedAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <relationship name="tripPlan" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="TripPlan" inverseName="packingItems" inverseEntity="TripPlan"/>
+    </entity>
+    <entity name="RouteAttempt" representedClassName="NSManagedObject" syncable="YES">
+        <attribute name="attemptsCount" optional="YES" attributeType="Integer 16" defaultValueString="1" usesScalarValueType="YES"/>
+        <attribute name="betaNote" optional="YES" attributeType="String"/>
+        <attribute name="createdAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="cruxNote" optional="YES" attributeType="String"/>
+        <attribute name="discipline" optional="YES" attributeType="String"/>
+        <attribute name="failureReason" optional="YES" attributeType="String"/>
+        <attribute name="grade" optional="YES" attributeType="String"/>
+        <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="nextExperiment" optional="YES" attributeType="String"/>
+        <attribute name="result" optional="YES" attributeType="String"/>
+        <attribute name="routeName" optional="YES" attributeType="String"/>
+        <attribute name="updatedAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="wallType" optional="YES" attributeType="String"/>
+        <relationship name="project" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="ClimbProject" inverseName="attempts" inverseEntity="ClimbProject"/>
+        <relationship name="session" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="OutdoorSession" inverseName="routes" inverseEntity="OutdoorSession"/>
+    </entity>
+    <entity name="TripPlan" representedClassName="NSManagedObject" syncable="YES">
+        <attribute name="accessNote" optional="YES" attributeType="String"/>
+        <attribute name="activityType" optional="YES" attributeType="String"/>
+        <attribute name="approachNote" optional="YES" attributeType="String"/>
+        <attribute name="createdAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="destinationName" optional="YES" attributeType="String"/>
+        <attribute name="emergencyNote" optional="YES" attributeType="String"/>
+        <attribute name="endDate" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="isReady" optional="YES" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
+        <attribute name="objective" optional="YES" attributeType="String"/>
+        <attribute name="offlineNote" optional="YES" attributeType="String"/>
+        <attribute name="partners" optional="YES" attributeType="String"/>
+        <attribute name="riskNote" optional="YES" attributeType="String"/>
+        <attribute name="routePlan" optional="YES" attributeType="String"/>
+        <attribute name="startDate" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="title" optional="YES" attributeType="String"/>
+        <attribute name="updatedAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="weatherNote" optional="YES" attributeType="String"/>
+        <relationship name="packingItems" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="PackingItem" inverseName="tripPlan" inverseEntity="PackingItem"/>
+        <relationship name="sessions" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="OutdoorSession" inverseName="tripPlan" inverseEntity="OutdoorSession"/>
+    </entity>
+</model>
